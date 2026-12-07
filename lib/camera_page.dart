@@ -10,7 +10,7 @@ class CameraPage extends StatefulWidget {
 
 class _CameraPageState extends State<CameraPage> {
   VideoPlayerController? _controller;
-  final String _serverIp = '192.168.1.50'; // Заменим позже на IP твоего нетбука
+  final String _serverIp = '192.168.1.50'; 
 
   @override
   void initState() {
