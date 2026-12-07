@@ -47,7 +47,7 @@ class _CameraPageState extends State<CameraPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('📹 Камера'), backgroundColor: const Color(0xFFF7F3E8), foregroundColor: const Color(0xFF5D4037)),
+      backgroundColor: const Color(0xFFF7F3E8),
       body: Center(
         child: _controller != null && _controller!.value.isInitialized
             ? AspectRatio(
