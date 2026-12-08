@@ -16,6 +16,10 @@ class _HomePageState extends State<HomePage> {
     {'name': 'Свет в зале', 'icon': Icons.lightbulb, 'status': 'Выкл', 'color': Colors.orange},
     {'name': 'Ворота', 'icon': Icons.door_front_door, 'status': 'Закрыто', 'color': Colors.brown},
     {'name': 'Климат', 'icon': Icons.thermostat, 'status': '+22°C', 'color': Colors.green},
+    {'name': 'Котёл', 'icon': Icons.local_fire_department, 'status': 'Греет', 'color': Colors.redAccent},
+    {'name': 'Пылесос', 'icon': Icons.cleaning_services, 'status': 'На базе', 'color': Colors.blueGrey},
+    {'name': 'Стиралка', 'icon': Icons.local_laundry_service, 'status': 'Стирает', 'color': Colors.cyan},
+    {'name': 'Печка', 'icon': Icons.kitchen, 'status': 'Выкл', 'color': Colors.orangeAccent},
   ];
 
   @override
