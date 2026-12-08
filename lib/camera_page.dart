@@ -22,10 +22,14 @@ class _CameraPageState extends State<CameraPage> {
     _controller = VideoPlayerController.networkUrl(
       Uri.parse('http://$_serverIp:8000/video'),
     )..initialize().then((_) {
-        setState(() {});
-        _controller!.play();
+        if (mounted) {
+          setState(() {});
+          _controller!.play();
+        }
       }).catchError((error) {
-        setState(() {});
+        if (mounted) {
+          setState(() {});
+        }
       });
   }
 
