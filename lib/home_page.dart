@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'camera_page.dart';
+import 'api_service.dart'; // Подключаем наш "мост" для связи
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -121,23 +122,47 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  // Вот здесь мы добавили нажатие на карточки!
   Widget _buildDeviceCard(Map<String, dynamic> device) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10, offset: const Offset(0, 5))],
-      ),
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(device['icon'], size: 40, color: device['color']),
-          const SizedBox(height: 12),
-          Text(device['name'], style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16), textAlign: TextAlign.center),
-          const SizedBox(height: 4),
-          Text(device['status'], style: TextStyle(fontSize: 14, color: Colors.grey[600])),
-        ],
+    return GestureDetector(
+      onTap: () async {
+        // Если нажали на Котёл — проверяем связь с сервером
+        if (device['name'] == 'Котёл') {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Стучимся к серверу...')),
+          );
+          
+          String result = await ApiService.checkServerStatus();
+          
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(result)),
+            );
+          }
+        } else {
+          // Для остальных устройств пока просто уведомление
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Нажато: ${device['name']}')),
+          );
+        }
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10, offset: const Offset(0, 5))],
+        ),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(device['icon'], size: 40, color: device['color']),
+            const SizedBox(height: 12),
+            Text(device['name'], style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16), textAlign: TextAlign.center),
+            const SizedBox(height: 4),
+            Text(device['status'], style: TextStyle(fontSize: 14, color: Colors.grey[600])),
+          ],
+        ),
       ),
     );
   }
