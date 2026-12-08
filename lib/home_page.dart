@@ -14,7 +14,7 @@ class _HomePageState extends State<HomePage> {
   final List<Map<String, dynamic>> devices = [
     {'name': 'Камера', 'icon': Icons.videocam, 'status': 'Онлайн', 'color': Colors.blue},
     {'name': 'Свет в зале', 'icon': Icons.lightbulb, 'status': 'Выкл', 'color': Colors.orange},
-    {'name': 'Ворота', 'icon': Icons.gate, 'status': 'Закрыто', 'color': Colors.brown},
+    {'name': 'Ворота', 'icon': Icons.door_front_door, 'status': 'Закрыто', 'color': Colors.brown},
     {'name': 'Климат', 'icon': Icons.thermostat, 'status': '+22°C', 'color': Colors.green},
   ];
 
